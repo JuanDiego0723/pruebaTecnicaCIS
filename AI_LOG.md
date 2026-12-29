@@ -24,6 +24,7 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 | R3 | Un cuerpo de más de unos 8 KB responde 400 | Hallazgo del subagente: sin límite, solicitudes enormes podían agotar la memoria. Se usó 400 porque la especificación no define 413 |
 | R3 | La tabla guarda `creado_en`, y la especificación lo define | Hallazgo bajo del subagente que aprobé: la fecha de radicación la envía el cliente y no sirve como rastro |
 | R3 | El límite de tasa queda para el gateway | Hallazgo bajo del subagente, aceptado como pendiente de despliegue |
+| R4 | Pedir cambios en el PR de auditoría, no rechazarlo | La necesidad es válida y los problemas se pueden corregir. Lo que más me preocupa es que se puedan modificar datos desde una consulta SQL y la contraseña expuesta |
 
 Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 
@@ -32,6 +33,7 @@ Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 | Reto | Qué propuso la IA | Por qué la rechacé | Cómo lo verifiqué |
 | --- | --- | --- | --- |
 | R1 | Que mandaran los casos dorados y se conservaran los defectos del legado para lograr la paridad | El documento funcional ya definía los embargos y el redondeo | La IA simuló las reglas nuevas contra los 200 casos: 167 coinciden y 33 cambian por causas conocidas |
+| R4 | El subagente calificó como media el documento en los logs y la identidad falsificable | La sesión principal propuso subirlos a alta y estuve de acuerdo: uno expone datos personales y el otro invalida la auditoría | En una copia aislada, el documento salió completo en el log y se aceptó un usuario suplantado |
 
 ## Correcciones manuales al código
 
@@ -47,3 +49,4 @@ Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 - **R2, comprobar el hook en vivo:** además de las 13 pruebas en una copia, se intentó un comando prohibido inofensivo y Claude Code lo bloqueó.
 - **R3, revisión independiente:** el subagente encontró dos defectos que las 55 pruebas iniciales no detectaron. Además, dos de esas pruebas aceptaban motivos que contradecían la especificación.
 - **R3, probar contra la base real:** las pruebas de la API usan H2, así que también se ejecutaron contra un PostgreSQL 16 temporal, además de llamar al servicio real por HTTP.
+- **R4, ejecutar además de leer:** la inyección se dedujo leyendo el código y luego se probó en una copia con PostgreSQL temporal: un `DELETE` en `orden` vació la tabla. El primer intento no compiló por un error de la IA en su propia prueba.
