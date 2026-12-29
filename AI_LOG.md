@@ -11,6 +11,13 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 | R1 | Un año de antigüedad se cuenta por aniversario exacto | El documento dice "mínimo un año" sin precisar cómo contarlo. Es una decisión propia; el legado resta meses sin mirar el día |
 | R1 | Se usa el calendario de festivos 2025-2027 | Supuesto propuesto por la IA, incluido en la especificación: la tabla del legado solo cubre 2023-2024 |
 | R1 | Se aceptan 33 diferencias frente a `golden/casos.csv`, todas identificadas | Son consecuencia de las cuatro decisiones anteriores. Detalle en `spec/spec.md`, sección 7 |
+| R2 | `CLAUDE.md` resume lo crítico y remite a `spec/spec.md`, que manda si hay contradicción | Evita mantener las reglas en dos lugares |
+| R2 | La skill de paridad exige transcribir las diferencias desde la especificación, nunca desde la salida del servicio | Impide que un defecto se acepte solo como diferencia esperada |
+| R2 | El subagente revisor se enfoca en seguridad OWASP | La paridad ya la cubre la skill, y el mismo revisor sirve para el PR del reto 4 |
+| R2 | `/desarrollar` se detiene si falta o cambia una regla, y nunca hace commit sin aprobación | La especificación va antes que el código y la persona conserva la decisión |
+| R2 | El hook revisa todo lo pendiente, no solo lo preparado, y bloquea si él mismo falla | Corre antes del comando, así que no vería archivos preparados y confirmados en un mismo paso |
+
+Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 
 ## Salidas de la IA que rechacé
 
@@ -28,3 +35,5 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 
 - **R1, leer antes de construir:** pedir primero un recorrido de solo lectura con mapa, reglas y conflictos permitió decidir antes de escribir la especificación.
 - **R1, contrastar con datos:** simular el RPG contra los casos dorados (200 de 200) mostró qué casos cambia cada contradicción.
+- **R2, probar que el control falla cuando debe:** el script de paridad y el hook se probaron también con entradas malas (caso alterado, secreto simulado, prueba fallida), no solo con las correctas.
+- **R2, comprobar el hook en vivo:** además de las 13 pruebas en una copia, se intentó un comando prohibido inofensivo y Claude Code lo bloqueó.
