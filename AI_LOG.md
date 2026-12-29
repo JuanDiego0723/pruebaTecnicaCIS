@@ -25,6 +25,7 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 | R3 | La tabla guarda `creado_en`, y la especificación lo define | Hallazgo bajo del subagente que aprobé: la fecha de radicación la envía el cliente y no sirve como rastro |
 | R3 | El límite de tasa queda para el gateway | Hallazgo bajo del subagente, aceptado como pendiente de despliegue |
 | R4 | Pedir cambios en el PR de auditoría, no rechazarlo | La necesidad es válida y los problemas se pueden corregir. Lo que más me preocupa es que se puedan modificar datos desde una consulta SQL y la contraseña expuesta |
+| R4 | El job de secretos analiza solo el historial de la rama que se construye (`--log-opts=HEAD`) | Propuesta de la IA que aprobé: en el repositorio compartido fallaba por 124 hallazgos de la rama de otra persona. En un clon con todas las ramas, el comando corregido pasa y sigue detectando un secreto ficticio agregado a la rama |
 
 Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 
