@@ -3,9 +3,9 @@
 | | |
 | --- | --- |
 | Fecha | 2026-12-28 |
-| Código evaluado | El del commit que incluye este reporte, construido sobre `564ba12` |
-| Alcance | Reglas RN-01 a RN-11 en el dominio. No incluye endpoints ni persistencia |
-| Entorno | Java 21, `mvn -B verify`: 58 pruebas, 0 fallos |
+| Código evaluado | El del commit que incluye este reporte, construido sobre `532bde3` |
+| Alcance | Reglas RN-01 a RN-11, ejecutadas en el dominio. Los endpoints y la persistencia tienen sus propias pruebas |
+| Entorno | Java 21, `mvn -B verify`: 105 pruebas, 0 fallos |
 
 ## Resultado
 
@@ -82,7 +82,7 @@ Estas situaciones se verifican con pruebas unitarias, no contra el legado:
 - `ED` con matrícula 0;
 - cruce de año, y un año sin festivos cargados.
 
-R99 (simulación inexistente) corresponde a la consulta y aún no está implementado.
+R99 (simulación inexistente) corresponde a la consulta: el `GET` responde 404 con ese código.
 
 ## Cómo reproducirlo
 

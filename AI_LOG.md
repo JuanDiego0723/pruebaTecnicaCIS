@@ -19,6 +19,11 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 | R3 | Construir primero el dominio y la paridad, y dejar endpoints y persistencia para otra ejecución | Propuesta de la IA: demuestra las reglas antes de exponerlas y mantiene los commits pequeños |
 | R3 | El calendario se empaqueta como copia del CSV de `docs/`, con una prueba que exige que sean iguales | Propuesta de la IA: `docs/` no viaja en el JAR y así la copia no puede desactualizarse sin aviso |
 | R3 | Se corrigieron los dos hallazgos del subagente revisor | Un decimal con exponente negativo enorme gastaba CPU, y el motivo no tenía límite de longitud. Cuatro pruebas fallaban antes de corregir y pasan después |
+| R3 | Los años fuera de 0001 a 9999 y los caracteres de control en el motivo responden 400 | Interpretación de la IA de "formato o rango inválido": Java los acepta, pero no el tipo fecha del legado ni PostgreSQL |
+| R3 | Los errores inesperados no registran el mensaje de la excepción, solo tipo, `SQLState` e identificador de incidente | Propuesta de la IA: PostgreSQL incluye en ese mensaje la fila rechazada, con los montos |
+| R3 | Un cuerpo de más de unos 8 KB responde 400 | Hallazgo del subagente: sin límite, solicitudes enormes podían agotar la memoria. Se usó 400 porque la especificación no define 413 |
+| R3 | La tabla guarda `creado_en`, y la especificación lo define | Hallazgo bajo del subagente que aprobé: la fecha de radicación la envía el cliente y no sirve como rastro |
+| R3 | El límite de tasa queda para el gateway | Hallazgo bajo del subagente, aceptado como pendiente de despliegue |
 
 Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 
@@ -41,3 +46,4 @@ Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 - **R2, probar que el control falla cuando debe:** el script de paridad y el hook se probaron también con entradas malas (caso alterado, secreto simulado, prueba fallida), no solo con las correctas.
 - **R2, comprobar el hook en vivo:** además de las 13 pruebas en una copia, se intentó un comando prohibido inofensivo y Claude Code lo bloqueó.
 - **R3, revisión independiente:** el subagente encontró dos defectos que las 55 pruebas iniciales no detectaron. Además, dos de esas pruebas aceptaban motivos que contradecían la especificación.
+- **R3, probar contra la base real:** las pruebas de la API usan H2, así que también se ejecutaron contra un PostgreSQL 16 temporal, además de llamar al servicio real por HTTP.

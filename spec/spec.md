@@ -85,6 +85,7 @@ Se evalúan en este orden. **El primer rechazo termina la evaluación.**
 - Los valores monetarios usan `BigDecimal`, nunca `double` ni `float`.
 - El legado guarda `0001-01-01` como fecha en los rechazos y el CSV la deja vacía. La API devuelve `null`.
 - Se guarda cada simulación evaluada, también las rechazadas, con su entrada y su resultado.
+- La base de datos registra en `creado_en` el momento en que se guarda cada simulación. Es un dato de auditoría: el cliente no lo envía y la API no lo devuelve.
 
 ## 6. Contrato de la API
 
