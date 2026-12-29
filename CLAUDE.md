@@ -49,6 +49,7 @@ Clean Architecture bajo `co.com.proteccion.cis.retiros`. Las dependencias apunta
 | `application.query` | Consulta por id y su handler | `domain` |
 | `infrastructure.web` | Controladores, DTO y manejo de errores | `application`, `domain` |
 | `infrastructure.persistence` | Adaptadores de PostgreSQL | `domain` |
+| `infrastructure.calendar` | Festivos leídos de un recurso empaquetado, copia exacta del CSV de `docs/` | `domain` |
 
 - **Dominio sin frameworks:** nada de Spring, Jakarta, Jackson ni JDBC en `domain`.
 - **CQRS:** el comando escribe y la consulta lee, con handlers separados. Una consulta nunca modifica estado.

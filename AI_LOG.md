@@ -16,6 +16,9 @@ Registra aquí, a medida que avanzas, cómo trabajaste con los agentes. Breve y 
 | R2 | El subagente revisor se enfoca en seguridad OWASP | La paridad ya la cubre la skill, y el mismo revisor sirve para el PR del reto 4 |
 | R2 | `/desarrollar` se detiene si falta o cambia una regla, y nunca hace commit sin aprobación | La especificación va antes que el código y la persona conserva la decisión |
 | R2 | El hook revisa todo lo pendiente, no solo lo preparado, y bloquea si él mismo falla | Corre antes del comando, así que no vería archivos preparados y confirmados en un mismo paso |
+| R3 | Construir primero el dominio y la paridad, y dejar endpoints y persistencia para otra ejecución | Propuesta de la IA: demuestra las reglas antes de exponerlas y mantiene los commits pequeños |
+| R3 | El calendario se empaqueta como copia del CSV de `docs/`, con una prueba que exige que sean iguales | Propuesta de la IA: `docs/` no viaja en el JAR y así la copia no puede desactualizarse sin aviso |
+| R3 | Se corrigieron los dos hallazgos del subagente revisor | Un decimal con exponente negativo enorme gastaba CPU, y el motivo no tenía límite de longitud. Cuatro pruebas fallaban antes de corregir y pasan después |
 
 Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 
@@ -37,3 +40,4 @@ Las decisiones de R2 las propuso la IA y yo las aprobé antes de cada commit.
 - **R1, contrastar con datos:** simular el RPG contra los casos dorados (200 de 200) mostró qué casos cambia cada contradicción.
 - **R2, probar que el control falla cuando debe:** el script de paridad y el hook se probaron también con entradas malas (caso alterado, secreto simulado, prueba fallida), no solo con las correctas.
 - **R2, comprobar el hook en vivo:** además de las 13 pruebas en una copia, se intentó un comando prohibido inofensivo y Claude Code lo bloqueó.
+- **R3, revisión independiente:** el subagente encontró dos defectos que las 55 pruebas iniciales no detectaron. Además, dos de esas pruebas aceptaban motivos que contradecían la especificación.
