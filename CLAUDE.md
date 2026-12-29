@@ -110,4 +110,5 @@ cd service && mvn spring-boot:run
 4. Registra en `AI_LOG.md` las decisiones, las propuestas rechazadas y todo cambio manual al código.
 
 - Commits pequeños con prefijo de reto: `R1:`, `R2:`, `R3:` o `R4:`.
+- Un hook (`.claude/hooks/validar_commit.py`) bloquea los commits de Claude Code con secretos o con pruebas fallidas en `service/`. Si bloquea, corrige la causa; no lo eludas.
 - Haz commit o push solo cuando te lo pidan. Nunca uses `--no-verify` ni `push --force`.
